@@ -2,7 +2,6 @@ import { runSolution } from '../utils.ts';
 
 /** provide your solution as the return of this function */
 export async function day1b(data: string[]) {
-  console.log(data);
   const frequency: Record<string, number> = {};
 
   data.forEach(line => {
@@ -16,8 +15,8 @@ export async function day1b(data: string[]) {
   const frequencyList: [id: string, freq: number][] = Object.keys(frequency).map(id => [id, frequency[id]]);
 
   frequencyList.sort((a, b) => a[1] - b[1]);
-  console.log(parseInt(frequencyList[0][0]) * parseInt(frequencyList[1][0]) * parseInt(frequencyList[2][0]));
-  return 0;
+  const result = parseInt(frequencyList[0][0]) * parseInt(frequencyList[1][0]) * parseInt(frequencyList[2][0]);
+  return result;
 }
 
 await runSolution(day1b);
